@@ -12,7 +12,7 @@ const [count, setCount] = useState<number>(() => {
  useEffect(() => {
     localStorage.setItem(KEY, String(count));
   }, [count]);
-  
+
 return (
   <div>
     <h2>React Counter</h2>
@@ -20,5 +20,8 @@ return (
 
     <button onClick={() => setCount(count + 1)}>+</button>
     <button onClick={() => setCount(count - 1)}>-</button>
+    
+    <button onClick={() => setCount(0)}>Reset</button>
   </div>
 );
+}
