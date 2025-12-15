@@ -8,6 +8,11 @@ export function ReactCounter() {
     return saved ? Number(saved) : 0;
   });
 
+  const [history, setHistory] = useState<number[]>([count]);
+  useEffect(() => {
+    setHistory((prev) => [...prev, count]);
+  }, [count]);
+
   useEffect(() => {
     localStorage.setItem(KEY, String(count));
   }, [count]);
@@ -26,11 +31,18 @@ export function ReactCounter() {
     <div>
       <h2>React Counter</h2>
       <p>Count: {count}</p>
+      <p>Previous counts: {history.join(", ")}</p>
 
-      <button onClick={() => setCount(count + 1)}>+</button>
-      <button onClick={() => setCount(count - 1)}>-</button>
-
-      <button onClick={() => setCount(0)}>Reset</button>
+      <button onClick={() => setCount((p) => p + 1)}>+</button>
+      <button onClick={() => setCount((p) => p - 1)}>-</button>
+      <button
+        onClick={() => {
+          setCount(0);
+          setHistory([0]);
+        }}
+      >
+        Reset
+      </button>
     </div>
   );
 }
