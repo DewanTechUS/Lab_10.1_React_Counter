@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+# React Counter with useEffect (Lab 1: React Counter with useEffect)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+##  Author
+Dewan Mahmud (Rocky)
+Software Engineering Student at Per Scholas
 
-Currently, two official plugins are available:
+This project is **Lab 1: React Counter with useEffect** from the **Advanced React module at Per Scholas**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The goal of this lab is to demonstrate correct usage of `useState` and `useEffect`, including side effects, cleanup functions, and state dependencies.
 
-## React Compiler
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Features
 
-## Expanding the ESLint configuration
+- Display and update a counter value
+- Increment and decrement controls
+- Keyboard support (ArrowUp / ArrowDown)
+- Auto-save counter value using `localStorage`
+- History tracking of all count changes
+- Reset button that clears count and history
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Concepts Demonstrated
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React functional components
+- `useState` for managing multiple pieces of state
+- `useEffect` for side effects
+- Effect dependency arrays
+- Cleanup functions to prevent memory leaks
+- Functional state updates
+- Browser event handling
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Project Structure
+ -  src/
+ -  components/
+ -  ReactCounter.tsx
+ -  App.tsx
+ -  main.tsx
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## How to Run the Project
+- npm install
+- npm run dev
+Open the browser and interact with the counter using buttons or keyboard arrows.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
