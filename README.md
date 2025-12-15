@@ -40,5 +40,6 @@ The goal of this lab is to demonstrate correct usage of `useState` and `useEffec
 - npm run dev
 Open the browser and interact with the counter using buttons or keyboard arrows.
 
-
+## Reflection
+I broke the project into smaller features and tested them one by one. While building it, I used console.log to understand how the state was changing and when useEffect was running. I also limited the counter to -10 and 10 just to test edge cases and explore how this kind of logic could be useful in the future. Overall, this lab was a great hands-on practice for learning React hooks.
 
