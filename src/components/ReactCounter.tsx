@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 
 const KEY = "React Counter";
+const MAX = 10;
+const MIN = -10;
 
 export function ReactCounter() {
   const [count, setCount] = useState<number>(() => {
@@ -19,8 +21,8 @@ export function ReactCounter() {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowUp") setCount((prev) => prev + 1);
-      if (e.key === "ArrowDown") setCount((prev) => prev - 1);
+      if (e.key === "ArrowUp") setCount((prev) => Math.min(prev + 1, MAX));
+      if (e.key === "ArrowDown") setCount((prev) => Math.max(prev - 1, MIN));
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -28,21 +30,37 @@ export function ReactCounter() {
   }, []);
 
   return (
-    <div>
-      <h2>React Counter</h2>
-      <p>Count: {count}</p>
-      <p>Previous counts: {history.join(", ")}</p>
+    <div className="page">
+      <div className="card">
+        <h2 className="title">React Counter</h2>
+        <p className="count">{count}</p>
 
-      <button onClick={() => setCount((p) => p + 1)}>+</button>
-      <button onClick={() => setCount((p) => p - 1)}>-</button>
-      <button
-        onClick={() => {
-          setCount(0);
-          setHistory([0]);
-        }}
-      >
-        Reset
-      </button>
+        <div className="btnRow">
+          <button className="btn increment" onClick={() => setCount(c => Math.min(c + 1, MAX))}>
+            Increment
+          </button>
+          <button className="btn decrement" onClick={() => setCount(c => Math.max(c - 1, MIN))}>
+            Decrement
+          </button>
+          <button
+            className="btn btnDanger"
+            onClick={() => {
+              setCount(0);
+              setHistory([0]);
+            }}
+          >
+            Reset
+          </button>
+        </div>
+
+        <div className="historyBox">
+          {history.map((n, i) => (
+            <div key={i} className="historyItem">{n}</div>
+          ))}
+        </div>
+
+        <p className="hint">Use the Up and Down arrow keys to change the value.</p>
+      </div>
     </div>
   );
 }
