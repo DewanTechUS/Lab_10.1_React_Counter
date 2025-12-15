@@ -14,8 +14,8 @@ export function ReactCounter() {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowUpKey") setCount((prev) => prev + 1);
-      if (e.key === "ArrowDownKey") setCount((prev) => prev - 1);
+      if (e.key === "ArrowUp") setCount((prev) => prev + 1);
+      if (e.key === "ArrowDown") setCount((prev) => prev - 1);
     };
 
     window.addEventListener("keydown", handleKeyDown);
